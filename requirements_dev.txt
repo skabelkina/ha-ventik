@@ -1,0 +1,9 @@
+# Development and testing requirements for Ventik integration
+homeassistant
+modbus-connection[tmodbus]>=4.12.4
+pymodbus
+pytest
+pytest-asyncio
+pytest-cov
+pytest-homeassistant-custom-component
+ruff

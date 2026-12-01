@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a bug in the Ventmatika Ventik Home Assistant integration
+labels: ["bug"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Ventik controller model
+      description: e.g. Ventik-6 (AC), Ventik-15 (EC), Ventik-W (AC)
+    validations:
+      required: true
+  - type: input
+    id: transport
+    attributes:
+      label: Connection type
+      description: e.g. RTU over TCP (Elfin/USR) or USB RS-485
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics download
+      description: Attach or paste the JSON from Settings -> Devices & Services -> Ventmatika Ventik -> Download diagnostics.

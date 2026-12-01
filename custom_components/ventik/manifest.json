@@ -1,0 +1,14 @@
+{
+  "domain": "ventik",
+  "name": "Ventmatika Ventik",
+  "categories": ["climate.fans_ventilation"],
+  "codeowners": ["@skabelkina"],
+  "config_flow": true,
+  "dependencies": ["modbus"],
+  "documentation": "https://github.com/skabelkina/ha-ventik",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/skabelkina/ha-ventik/issues",
+  "loggers": ["custom_components.ventik", "modbus_connection", "tmodbus"],
+  "version": "0.1.0"
+}

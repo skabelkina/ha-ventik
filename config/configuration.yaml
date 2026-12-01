@@ -1,0 +1,7 @@
+# Example configuration.yaml for local Ventik integration development
+default_config:
+
+logger:
+  default: info
+  logs:
+    custom_components.ventik: debug

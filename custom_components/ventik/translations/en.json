@@ -1,0 +1,215 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connection Type",
+        "description": "Choose how your Ventmatika Ventik controller is connected.",
+        "menu_options": {
+          "rtu_over_tcp": "Modbus RTU over TCP (serial bridge)",
+          "serial": "Serial port (Modbus RTU)"
+        }
+      },
+      "rtu_over_tcp": {
+        "title": "Modbus RTU over TCP",
+        "description": "Enter the device name, controller model, and connection details for your serial-to-Ethernet bridge.",
+        "data": {
+          "name": "Name",
+          "variant": "Controller model",
+          "host": "Host",
+          "port": "Port",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "name": "Display name for this Ventik controller in Home Assistant.",
+          "variant": "Select whether your Ventik controller uses an electric or water heater.",
+          "host": "IP address or hostname of the serial-to-Ethernet bridge.",
+          "port": "TCP port exposed by the serial bridge (commonly 4002 or 8899).",
+          "unit_id": "Modbus RTU station address configured on the Ventik controller (1–247, default 1)."
+        }
+      },
+      "serial": {
+        "title": "Serial Port (Modbus RTU)",
+        "description": "Enter the device name, controller model, and local RS-485 serial port settings.",
+        "data": {
+          "name": "Name",
+          "variant": "Controller model",
+          "device": "Serial port",
+          "baudrate": "Baud rate",
+          "unit_id": "Unit ID"
+        },
+        "data_description": {
+          "name": "Display name for this Ventik controller in Home Assistant.",
+          "variant": "Select whether your Ventik controller uses an electric or water heater.",
+          "device": "Local RS-485 serial port (for example /dev/serial/by-id/... or /dev/ttyUSB0). Use Modbus RTU over TCP for serial-to-Ethernet bridges.",
+          "baudrate": "Serial baud rate (Ventik default is 19200).",
+          "unit_id": "Modbus RTU station address configured on the Ventik controller (1–247, default 1)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the Ventik controller: {error}",
+      "invalid_device": "Enter a valid serial port path (e.g. /dev/ttyUSB0).",
+      "invalid_host": "Enter a valid hostname or IP address.",
+      "invalid_name": "Device name cannot be blank.",
+      "unknown": "Unexpected error occurred while connecting to the Ventik controller."
+    },
+    "abort": {
+      "already_configured": "This Ventmatika Ventik controller is already configured.",
+      "reconfigure_successful": "Connection settings were updated."
+    }
+  },
+  "selector": {
+    "variant": {
+      "options": {
+        "electric": "Ventik-6 / Ventik-15 (electric heater)",
+        "water": "Ventik-W (water heater)"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "supply_damper_open": {
+        "name": "Supply damper"
+      },
+      "water_pump_active": {
+        "name": "Water pump"
+      },
+      "dx_cooling_active": {
+        "name": "DX cooling"
+      },
+      "fan_low_active": {
+        "name": "Fan speed reduction"
+      },
+      "any_alarm": {
+        "name": "Alarm"
+      },
+      "fire_alarm": {
+        "name": "Fire alarm"
+      },
+      "filter_dirty": {
+        "name": "Filter replacement"
+      },
+      "fan_overheat_alarm": {
+        "name": "Fan overheat"
+      },
+      "low_voltage_alarm": {
+        "name": "Low voltage"
+      },
+      "overheat_alarm": {
+        "name": "Heater overheat"
+      },
+      "supply_overheat_alarm": {
+        "name": "Supply air overheat"
+      },
+      "cold_spell_alarm": {
+        "name": "Low supply temperature"
+      },
+      "water_freeze_alarm": {
+        "name": "Freeze protection alarm"
+      },
+      "any_sensor_alarm": {
+        "name": "Temperature sensor fault"
+      },
+      "supply_temp_sensor_alarm": {
+        "name": "Supply temperature sensor fault"
+      },
+      "return_water_temp_sensor_alarm": {
+        "name": "Return water sensor fault"
+      },
+      "outdoor_temp_sensor_alarm": {
+        "name": "Outdoor temperature sensor fault"
+      }
+    },
+    "button": {
+      "reset": {
+        "name": "Restart controller"
+      }
+    },
+    "number": {
+      "heater_pi_kp": {
+        "name": "Heater PI Kp"
+      },
+      "heater_pi_ki": {
+        "name": "Heater PI Ki"
+      },
+      "stop_delay": {
+        "name": "Fan cooldown delay"
+      },
+      "water_critical_temperature": {
+        "name": "Critical return water temperature"
+      },
+      "antifrost_p_band": {
+        "name": "Antifrost P-band"
+      },
+      "speed_pi_kp": {
+        "name": "EC fan PI Kp"
+      },
+      "speed_pi_ki": {
+        "name": "EC fan PI Ki"
+      },
+      "saf_low": {
+        "name": "EC fan low speed level"
+      },
+      "saf_medium": {
+        "name": "EC fan medium speed level"
+      },
+      "saf_high": {
+        "name": "EC fan high speed level"
+      }
+    },
+    "select": {
+      "fan_type": {
+        "name": "Fan motor type",
+        "state": {
+          "ac": "AC",
+          "ec": "EC"
+        }
+      }
+    },
+    "sensor": {
+      "supply_temperature": {
+        "name": "Supply air temperature"
+      },
+      "heater_output": {
+        "name": "Heater output"
+      },
+      "fan_speed_output": {
+        "name": "EC fan output"
+      },
+      "outdoor_temperature": {
+        "name": "Outdoor temperature"
+      },
+      "return_water_temperature": {
+        "name": "Return water temperature"
+      }
+    },
+    "switch": {
+      "fan_low_enabled": {
+        "name": "Automatic fan speed reduction"
+      }
+    }
+  },
+  "exceptions": {
+    "connection_conflict": {
+      "message": "Cannot share Modbus connection because another integration uses different link settings: {error}"
+    },
+    "modbus_error": {
+      "message": "Failed to communicate with the Ventik controller over Modbus."
+    },
+    "no_component_answered": {
+      "message": "No Ventik Modbus component answered the poll."
+    },
+    "invalid_fan_mode": {
+      "message": "Unsupported fan mode: {fan_mode}."
+    },
+    "invalid_fan_type": {
+      "message": "Unsupported fan motor type: {option}."
+    },
+    "invalid_hvac_mode": {
+      "message": "Unsupported HVAC mode: {hvac_mode}."
+    },
+    "write_failed": {
+      "message": "Failed to write to the Ventik controller: {error}"
+    }
+  }
+}

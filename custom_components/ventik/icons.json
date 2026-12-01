@@ -1,0 +1,101 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "any_sensor_alarm": {
+        "default": "mdi:thermometer-off"
+      },
+      "cold_spell_alarm": {
+        "default": "mdi:snowflake-alert"
+      },
+      "fan_low_active": {
+        "default": "mdi:fan-chevron-down"
+      },
+      "fan_overheat_alarm": {
+        "default": "mdi:fan-alert"
+      },
+      "filter_dirty": {
+        "default": "mdi:air-filter"
+      },
+      "fire_alarm": {
+        "default": "mdi:fire-alert"
+      },
+      "low_voltage_alarm": {
+        "default": "mdi:flash-alert"
+      },
+      "outdoor_temp_sensor_alarm": {
+        "default": "mdi:thermometer-off"
+      },
+      "overheat_alarm": {
+        "default": "mdi:thermometer-alert"
+      },
+      "return_water_temp_sensor_alarm": {
+        "default": "mdi:thermometer-off"
+      },
+      "supply_damper_open": {
+        "default": "mdi:valve-closed",
+        "state": {
+          "on": "mdi:valve-open"
+        }
+      },
+      "supply_overheat_alarm": {
+        "default": "mdi:thermometer-alert"
+      },
+      "supply_temp_sensor_alarm": {
+        "default": "mdi:thermometer-off"
+      },
+      "water_freeze_alarm": {
+        "default": "mdi:snowflake-alert"
+      },
+      "water_pump_active": {
+        "default": "mdi:pump-off",
+        "state": {
+          "on": "mdi:pump"
+        }
+      }
+    },
+    "number": {
+      "antifrost_p_band": {
+        "default": "mdi:snowflake-thermometer"
+      },
+      "heater_pi_ki": {
+        "default": "mdi:tune"
+      },
+      "heater_pi_kp": {
+        "default": "mdi:tune"
+      },
+      "saf_high": {
+        "default": "mdi:fan-speed-3"
+      },
+      "saf_low": {
+        "default": "mdi:fan-speed-1"
+      },
+      "saf_medium": {
+        "default": "mdi:fan-speed-2"
+      },
+      "speed_pi_ki": {
+        "default": "mdi:tune"
+      },
+      "speed_pi_kp": {
+        "default": "mdi:tune"
+      }
+    },
+    "select": {
+      "fan_type": {
+        "default": "mdi:fan-auto"
+      }
+    },
+    "sensor": {
+      "fan_speed_output": {
+        "default": "mdi:fan"
+      },
+      "heater_output": {
+        "default": "mdi:heating-coil"
+      }
+    },
+    "switch": {
+      "fan_low_enabled": {
+        "default": "mdi:fan-chevron-down"
+      }
+    }
+  }
+}
