@@ -40,7 +40,7 @@ def test_manifest_and_hacs_json() -> None:
 
     hacs = json.loads((REPO_ROOT / "hacs.json").read_text(encoding="utf-8"))
     assert hacs["name"] == "Ventmatika Ventik"
-    assert "homeassistant" in hacs
+    assert hacs["homeassistant"] == "2026.11.0"
 
 
 def test_translations_and_icons_cover_all_entity_descriptions(

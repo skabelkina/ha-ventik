@@ -16,7 +16,7 @@
 
 Home Assistant integration for **Ventmatika Ventik** supply-air HVAC controllers (`Ventik-6`, `Ventik-15`, and `Ventik-W`) over Modbus RTU.
 
-Requires Home Assistant 2026.10+.
+Requires Home Assistant 2026.11+.
 
 > [!NOTE]
 > This is an unofficial community integration and is not affiliated with or endorsed by Ventmatika.

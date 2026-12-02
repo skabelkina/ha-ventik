@@ -4,13 +4,14 @@ from __future__ import annotations
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+import logging
 from typing import Any
 from unittest.mock import patch
 
 from homeassistant.const import CONF_HOST, CONF_PORT, CONF_TYPE
 from modbus_connection.mock import MockModbusUnit
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.ventik.const import (
     CONF_UNIT_ID,
@@ -118,14 +119,6 @@ def seed_water_unit(unit: MockModbusUnit) -> MockModbusUnit:
     return unit
 
 
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(
-    enable_custom_integrations: None,
-) -> None:
-    """Enable loading custom integrations in all HA tests."""
-    del enable_custom_integrations
-
-
 @pytest.fixture
 def mock_electric_unit(mock_modbus_unit: MockModbusUnit) -> MockModbusUnit:
     return seed_electric_unit(mock_modbus_unit)
@@ -164,6 +157,16 @@ def mock_water_config_entry() -> MockConfigEntry:
             CONF_UNIT_ID: 1,
         },
     )
+
+
+def assert_no_deprecations(caplog: pytest.LogCaptureFixture) -> None:
+    """Assert no deprecation warnings were logged."""
+    assert not [
+        record
+        for record in caplog.records
+        if record.levelno >= logging.WARNING
+        and "deprecat" in record.getMessage().lower()
+    ]
 
 
 def patch_modbus_unit(unit: MockModbusUnit) -> Any:

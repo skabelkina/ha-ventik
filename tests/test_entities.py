@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 from homeassistant.components.button import DOMAIN as BUTTON_DOMAIN, SERVICE_PRESS
 from homeassistant.components.number import (
     ATTR_VALUE,
@@ -25,18 +27,21 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from modbus_connection import IllegalDataAddressError
 from modbus_connection.mock import MockModbusUnit
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+import pytest
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.ventik.protocol import RESET_COIL_ADDRESS
 
-from .conftest import patch_modbus_unit
+from .conftest import assert_no_deprecations, patch_modbus_unit
 
 
 async def test_electric_entities_and_partial_unavailability(
     hass: HomeAssistant,
     mock_electric_unit: MockModbusUnit,
     mock_config_entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
 ) -> None:
+    caplog.set_level(logging.WARNING)
     mock_config_entry.add_to_hass(hass)
     unit_patch, _ = patch_modbus_unit(mock_electric_unit)
     with unit_patch:
@@ -113,6 +118,8 @@ async def test_electric_entities_and_partial_unavailability(
         )
         assert kp_entity is not None
         assert hass.states.get(kp_entity).state == "3.0"  # type: ignore[union-attr]
+
+    assert_no_deprecations(caplog)
 
 
 async def test_water_specific_entities(

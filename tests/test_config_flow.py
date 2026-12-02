@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 from modbus_connection import ModbusConnectionError, ModbusSerialParams
 from modbus_connection.mock import MockModbusUnit
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.ventik.config_flow import connection_params
 from custom_components.ventik.const import (
@@ -73,7 +73,7 @@ async def test_flow_rtu_over_tcp_success_and_duplicate_abort(
     _, temp_patch = patch_modbus_unit(mock_electric_unit)
     with (
         temp_patch,
-        patch("custom_components.ventik.async_setup_entry", return_value=True),
+        patch("custom_components.ventik.async_setup_entry", return_value=None),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -135,7 +135,7 @@ async def test_flow_serial_success(
     _, temp_patch = patch_modbus_unit(mock_water_unit)
     with (
         temp_patch,
-        patch("custom_components.ventik.async_setup_entry", return_value=True),
+        patch("custom_components.ventik.async_setup_entry", return_value=None),
     ):
         serial_flow = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -217,7 +217,7 @@ async def test_flow_cannot_connect_then_recovers(
     _, temp_patch = patch_modbus_unit(mock_electric_unit)
     with (
         temp_patch,
-        patch("custom_components.ventik.async_setup_entry", return_value=True),
+        patch("custom_components.ventik.async_setup_entry", return_value=None),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -263,7 +263,7 @@ async def test_reconfigure_updates_name_host_and_variant_preserving_entry_id(
     _, temp_patch = patch_modbus_unit(mock_water_unit)
     with (
         temp_patch,
-        patch("custom_components.ventik.async_setup_entry", return_value=True),
+        patch("custom_components.ventik.async_setup_entry", return_value=None),
     ):
         result = await mock_config_entry.start_reconfigure_flow(hass)
         assert result["type"] is FlowResultType.MENU
@@ -303,7 +303,7 @@ async def test_reconfigure_switch_transport_clears_stale_keys(
     _, temp_patch = patch_modbus_unit(mock_electric_unit)
     with (
         temp_patch,
-        patch("custom_components.ventik.async_setup_entry", return_value=True),
+        patch("custom_components.ventik.async_setup_entry", return_value=None),
     ):
         result = await mock_config_entry.start_reconfigure_flow(hass)
         assert result["type"] is FlowResultType.MENU
@@ -346,7 +346,7 @@ async def test_flow_normalizes_host_and_handles_unknown_error(
     _, temp_patch = patch_modbus_unit(mock_electric_unit)
     with (
         temp_patch,
-        patch("custom_components.ventik.async_setup_entry", return_value=True),
+        patch("custom_components.ventik.async_setup_entry", return_value=None),
     ):
         result = await hass.config_entries.flow.async_init(
             DOMAIN, context={"source": config_entries.SOURCE_USER}
@@ -404,7 +404,7 @@ async def test_reconfigure_serial_baudrate_without_self_abort(
     _, temp_patch = patch_modbus_unit(mock_electric_unit)
     with (
         temp_patch,
-        patch("custom_components.ventik.async_setup_entry", return_value=True),
+        patch("custom_components.ventik.async_setup_entry", return_value=None),
     ):
         result = await serial_entry.start_reconfigure_flow(hass)
         assert result["type"] is FlowResultType.MENU

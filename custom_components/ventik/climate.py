@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from homeassistant.components.climate import (
+    ATTR_HVAC_MODE,
     FAN_HIGH,
     FAN_LOW,
     FAN_MEDIUM,
@@ -73,7 +74,7 @@ class VentikClimate(VentikEntity, ClimateEntity):
     """Representation of a Ventik supply-air HVAC controller."""
 
     _attr_name = None
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_min_temp = float(MIN_TARGET_TEMPERATURE)
     _attr_max_temp = float(MAX_TARGET_TEMPERATURE)
     _attr_target_temperature_step = 1.0
@@ -109,12 +110,12 @@ class VentikClimate(VentikEntity, ClimateEntity):
         super()._handle_coordinator_update()
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the measured supply air temperature."""
         return self.coordinator.device.measurements.supply_temperature
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the configured target supply air temperature."""
         target = self.coordinator.device.control.target_temperature
         return float(target) if target is not None else None
@@ -153,17 +154,19 @@ class VentikClimate(VentikEntity, ClimateEntity):
             return None
         return _SPEED_TO_FAN_MODE.get(speed)
 
-    async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
-        """Turn the unit off (speed 0) or on (restore last active fan speed)."""
+    def _resolve_hvac_speed(self, hvac_mode: HVACMode) -> FanSpeed:
+        """Validate an HVAC mode and map it to a Ventik fan speed."""
         if hvac_mode not in self._attr_hvac_modes:
             raise ServiceValidationError(
                 translation_domain=DOMAIN,
                 translation_key="invalid_hvac_mode",
                 translation_placeholders={"hvac_mode": str(hvac_mode)},
             )
-        target_speed = (
-            FanSpeed.OFF if hvac_mode is HVACMode.OFF else self._last_active_speed
-        )
+        return FanSpeed.OFF if hvac_mode == HVACMode.OFF else self._last_active_speed
+
+    async def async_set_hvac_mode(self, hvac_mode: HVACMode) -> None:
+        """Turn the unit off (speed 0) or on (restore last active fan speed)."""
+        target_speed = self._resolve_hvac_speed(hvac_mode)
         await self._async_write(
             self.coordinator.device.control.write("fan_speed", target_speed)
         )
@@ -183,14 +186,25 @@ class VentikClimate(VentikEntity, ClimateEntity):
         )
 
     async def async_set_temperature(self, **kwargs: Any) -> None:
-        """Write a new target supply air temperature (0..30 °C)."""
-        if (temperature := kwargs.get(ATTR_TEMPERATURE)) is None:
-            return
-        await self._async_write(
-            self.coordinator.device.control.write(
-                "target_temperature", round(float(temperature))
-            )
+        """Write a new target supply air temperature (0..30 °C) and/or HVAC mode."""
+        hvac_mode: HVACMode | None = kwargs.get(ATTR_HVAC_MODE)
+        temperature = kwargs.get(ATTR_TEMPERATURE)
+
+        target_speed = (
+            self._resolve_hvac_speed(hvac_mode) if hvac_mode is not None else None
         )
+        target_temp = round(float(temperature)) if temperature is not None else None
+        if target_speed is None and target_temp is None:
+            return
+
+        async def _async_apply() -> None:
+            control = self.coordinator.device.control
+            if target_temp is not None:
+                await control.write("target_temperature", target_temp)
+            if target_speed is not None:
+                await control.write("fan_speed", target_speed)
+
+        await self._async_write(_async_apply())
 
     async def async_turn_on(self) -> None:
         """Turn the Ventik unit on."""

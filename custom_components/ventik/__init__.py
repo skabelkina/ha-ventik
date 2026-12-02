@@ -42,7 +42,7 @@ PLATFORMS: list[Platform] = [
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
-async def async_setup_entry(hass: HomeAssistant, entry: VentikConfigEntry) -> bool:
+async def async_setup_entry(hass: HomeAssistant, entry: VentikConfigEntry) -> None:
     """Set up Ventik from a config entry."""
     try:
         unit = async_get_unit(
@@ -89,9 +89,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: VentikConfigEntry) -> bo
     )
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    return True
 
 
-async def async_unload_entry(hass: HomeAssistant, entry: VentikConfigEntry) -> bool:
+async def async_unload_entry(hass: HomeAssistant, entry: VentikConfigEntry) -> None:
     """Unload a Ventik config entry."""
-    return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
